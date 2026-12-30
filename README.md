@@ -2,7 +2,7 @@
 
 Personal portfolio website of **Md. Abu Hasan**, Accounting & Finance professional based in Rajshahi, Bangladesh, and creator of the educational YouTube channel [Hasan The Abu](https://www.youtube.com/@hasantheabu).
 
-**Live site:** https://mdabuhasann25-jpg.github.io/
+**Live site:** https://mdabuhasanportfolio-jpg.github.io/
 
 ## About
 
@@ -17,5 +17,5 @@ Single self-contained `index.html` (HTML, CSS, and JavaScript in one file), host
 ## Contact
 
 - YouTube: https://www.youtube.com/@hasantheabu
-- GitHub: https://github.com/mdabuhasann25-jpg
+- GitHub: https://github.com/mdabuhasanportfolio-jpg
 - Facebook: https://www.facebook.com/hasantheabu
