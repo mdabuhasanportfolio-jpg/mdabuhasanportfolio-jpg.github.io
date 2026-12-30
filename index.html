@@ -162,6 +162,16 @@
   .tags span{font-size:12px;font-weight:700;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--muted)}
   .browser .go{font-weight:800;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;min-height:36px}
 
+
+  .info-list{list-style:none;margin:6px 0 2px;padding:0;display:grid;gap:8px}
+  .info-list li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--muted);line-height:1.5}
+  .info-list li::before{content:"✓";color:var(--green);font-weight:800;flex:none}
+  .info-list b{color:var(--ink)}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0}
+  .stat-row div{background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:11px 12px;text-align:center}
+  .stat-row b{display:block;font-size:17px;color:var(--ink)}
+  .stat-row span{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+  .link-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:4px}
   .exp{display:grid;gap:16px}
   .role{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;grid-template-columns:1fr 1.4fr;gap:26px}
   .role .when{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--accent);font-weight:600;letter-spacing:.06em}
@@ -433,49 +443,55 @@
   <!-- 03 WORK -->
   <section id="work">
     <div class="sec-head reveal"><span class="num">03</span><h2>Work you can<br>actually open.</h2>
-      <p>A live teaching channel, a 97-video Bangla library, and billing software shaped with the people who use it.</p></div>
+      <p>Two main platforms: a live teaching channel in simple Bangla, and software services at Shunno IT — both open to visit.</p></div>
     <div class="work-grid">
       <article class="browser reveal">
         <div class="chrome"><span class="tdot" style="background:#ff5f57"></span><span class="tdot" style="background:#febc2e"></span><span class="tdot" style="background:#28c840"></span><span class="url">youtube.com</span></div>
-        <div class="thumb"><img src="cover-channel.jpg" alt="Hasan The Abu — হিসাববিজ্ঞান সহজ ভাষায়" loading="lazy"></div>
+        <div class="thumb"><img src="cover-channel.jpg" alt="Hasan The Abu — Accounting in Simple Bangla" loading="lazy"></div>
         <div class="body">
-          <h3>Hasan The Abu — YouTube channel</h3>
-          <p>Short Bangla/English explainers on accounting, finance, business and economics for students, professionals and business-minded learners. 98 videos, 13,035 views since September 2025 — researched, scripted and voiced by me.</p>
-          <div class="tags"><span>Accounting</span><span>Finance</span><span>Business</span><span>Economics</span></div>
-          <a class="go" href="https://www.youtube.com/@hasantheabu" target="_blank" rel="noopener">Visit the channel ↗</a>
+          <h3>Hasan The Abu — YouTube Channel</h3>
+          <p>Short Bangla/English explainers on accounting, finance, business and economics for students, professionals and business-minded learners — researched, scripted and voiced by me. <em>“Understand the World and Shape the Future.”</em></p>
+          <div class="stat-row">
+            <div><b>98</b><span>Videos</span></div>
+            <div><b>13,035</b><span>Total views</span></div>
+            <div><b>97</b><span>Playlist lessons</span></div>
+          </div>
+          <ul class="info-list">
+            <li><span><b>Bangla Tutorials playlist</b> — journal, ledger, trial balance, statements, ratios (ROE · ROA · EPS), SWOT, PESTLE, Porter’s Five Forces, GDP &amp; inflation</span></li>
+            <li><span><b>Featured Shorts</b> — Cash Flow Statement, Working Capital, Net Income, Balance Sheet and more, each in about a minute</span></li>
+            <li><span>Publishing since <b>September 2025</b> from Rajshahi, Bangladesh</span></li>
+          </ul>
+          <div class="tags"><span>Accounting</span><span>Finance</span><span>Business</span><span>Economics</span><span>Bangla</span></div>
+          <div class="link-row">
+            <a class="go" href="https://www.youtube.com/@hasantheabu" target="_blank" rel="noopener">Visit the channel ↗</a>
+            <a class="go" href="https://www.youtube.com/@hasantheabu/playlists" target="_blank" rel="noopener">Playlist ↗</a>
+            <a class="go" href="https://www.youtube.com/@hasantheabu/shorts" target="_blank" rel="noopener">Shorts ↗</a>
+          </div>
         </div>
       </article>
 
       <article class="browser reveal">
-        <div class="chrome"><span class="tdot" style="background:#ff5f57"></span><span class="tdot" style="background:#febc2e"></span><span class="tdot" style="background:#28c840"></span><span class="url">youtube.com · playlist</span></div>
-        <div class="thumb"><img src="cover-playlist.jpg" alt="Bangla Tutorials playlist — 97-video library" loading="lazy"></div>
+        <div class="chrome"><span class="tdot" style="background:#ff5f57"></span><span class="tdot" style="background:#febc2e"></span><span class="tdot" style="background:#28c840"></span><span class="url">shunnoit.com</span></div>
+        <div class="thumb"><img src="cover-billing.jpg" alt="Shunno IT — ISP Billing and bKash" loading="lazy"></div>
         <div class="body">
-          <h3>Bangla Tutorials playlist</h3>
-          <p>A glossary-style library of 97 lessons: journal, ledger, trial balance and vouchers; statements and profit; ratios like ROE, ROA and EPS; cost accounting; SWOT, PESTLE and Porter’s Five Forces; GDP, inflation, supply and demand.</p>
-          <div class="tags"><span>97 videos</span><span>Bangla</span><span>Glossary style</span></div>
-          <a class="go" href="https://www.youtube.com/@hasantheabu" target="_blank" rel="noopener">Start learning ↗</a>
-        </div>
-      </article>
-
-      <article class="browser reveal">
-        <div class="chrome"><span class="tdot" style="background:#ff5f57"></span><span class="tdot" style="background:#febc2e"></span><span class="tdot" style="background:#28c840"></span><span class="url">youtube.com · shorts</span></div>
-        <div class="thumb"><img src="cover-shorts.jpg" alt="Featured Shorts — Cash Flow Statement" loading="lazy"></div>
-        <div class="body">
-          <h3>Featured Shorts</h3>
-          <p>The most-watched lessons are the core statement terms: Financial Statement Analysis, Net Income, Revenue, Cash Flow Statement, Working Capital, ROE, Income Statement and Balance Sheet — each explained in about a minute.</p>
-          <div class="tags"><span>Shorts</span><span>~1 minute</span><span>Core terms</span></div>
-          <a class="go" href="https://www.youtube.com/@hasantheabu" target="_blank" rel="noopener">Watch the Shorts ↗</a>
-        </div>
-      </article>
-
-      <article class="browser reveal">
-        <div class="chrome"><span class="tdot" style="background:#ff5f57"></span><span class="tdot" style="background:#febc2e"></span><span class="tdot" style="background:#28c840"></span><span class="url">shunno it · rajshahi</span></div>
-        <div class="thumb"><img src="cover-billing.jpg" alt="ISP billing and bKash integration" loading="lazy"></div>
-        <div class="body">
-          <h3>ISP billing &amp; bKash integration</h3>
-          <p>At Shunno IT I set up bKash PayBill and Merchant accounts with API/IPN integration and collaborate with the development team to enhance ISP billing and accounting software — bringing an accountant’s eye to how payments are recorded.</p>
-          <div class="tags"><span>bKash PayBill</span><span>API / IPN</span><span>ISP billing</span></div>
-          <a class="go" href="#experience">See the role ↓</a>
+          <h3>Shunno IT — Software &amp; Services</h3>
+          <p>Software solutions that improve business criteria, serving <b>1000+ clients</b>. I work in <b>Business Relationship &amp; Communication</b> — listed on the company team page as <b>Muhammad Abu Hasan, Jr. Executive</b> (Executive Team).</p>
+          <div class="stat-row">
+            <div><b>1000+</b><span>Clients</span></div>
+            <div><b>11</b><span>Services</span></div>
+            <div><b>24/7</b><span>Support</span></div>
+          </div>
+          <ul class="info-list">
+            <li><span><b>My work:</b> bKash PayBill &amp; Merchant account setup with API/IPN integration; MikroTik, OLT &amp; ISP software support; client relationships</span></li>
+            <li><span><b>ISP billing:</b> NetFee, Silicon ISP, Silicon Lite — online payments, automated connection control, messaging</span></li>
+            <li><span><b>Business software:</b> Bayanno Pay, Hisab Nikash, Bill BD, Orderly, Agrosys &amp; custom client-focused solutions</span></li>
+          </ul>
+          <div class="tags"><span>bKash PayBill</span><span>API / IPN</span><span>NetFee</span><span>MikroTik</span><span>ISP billing</span></div>
+          <div class="link-row">
+            <a class="go" href="https://shunnoit.com/services" target="_blank" rel="noopener">Our services ↗</a>
+            <a class="go" href="https://shunnoit.com/team" target="_blank" rel="noopener">Find me on the team ↗</a>
+            <a class="go" href="https://shunnoit.com" target="_blank" rel="noopener">shunnoit.com ↗</a>
+          </div>
         </div>
       </article>
     </div>
