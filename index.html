@@ -502,11 +502,11 @@
           <span><span class="clab">WhatsApp</span><span class="cval">Send a message</span></span>
           <span class="cact">Chat ↗</span>
         </a>
-        <div class="ccard">
+        <a class="ccard" href="mailto:hasantheabu@gmail.com" aria-label="Send email to hasantheabu@gmail.com">
           <span class="cic" aria-hidden="true">✉️</span>
-          <span><span class="clab">Email</span><span class="cval" id="emailVal">mdabuhasann25@gmail.com</span></span>
-          <button class="cact" type="button" id="copyEmail">Copy</button>
-        </div>
+          <span><span class="clab">Email</span><span class="cval">hasantheabu@gmail.com</span></span>
+          <span class="cact">Send ↗</span>
+        </a>
         <div class="socials">
           <a href="https://www.facebook.com/hasantheabu" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><img src="https://cdn.simpleicons.org/facebook" alt=""></a>
           <a href="https://www.instagram.com/hasantheabu" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><img src="https://cdn.simpleicons.org/instagram" alt=""></a>
@@ -709,14 +709,7 @@
   });
   document.getElementById("mailBtn").addEventListener("click",function(){
     var text=buildMsg(); if(!text)return;
-    window.location.href="mailto:mdabuhasann25@gmail.com?subject="+encodeURIComponent("Message from your portfolio")+"&body="+encodeURIComponent(text);
-  });
-  document.getElementById("copyEmail").addEventListener("click",function(){
-    var btn=this;
-    function done(){btn.textContent="Copied ✓";setTimeout(function(){btn.textContent="Copy";},2000);}
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText("mdabuhasann25@gmail.com").then(done,function(){});
-    }
+    window.location.href="mailto:hasantheabu@gmail.com?subject="+encodeURIComponent("Message from your portfolio")+"&body="+encodeURIComponent(text);
   });
 
   // EN / বাংলা toggle (headings, nav, hero, contact)
