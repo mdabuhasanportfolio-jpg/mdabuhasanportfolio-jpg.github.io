@@ -173,11 +173,19 @@
   .contact h2{color:#fff}
   .contact h2 em{font-style:normal;color:var(--accent)}
   .contact p{color:#b9c9dc}
-  .contact .handles{display:grid;gap:10px;margin-top:22px}
-  .contact .handles div{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid rgba(255,255,255,.13);padding-bottom:10px;font-size:14.5px}
-  .contact .handles b{color:#fff}
-  .contact .handles span{font-family:"JetBrains Mono",monospace;color:#9db2c9;font-size:13px}
-  .contact .handles a{color:#fff;font-weight:800;text-decoration:none}
+  .ccards{display:grid;gap:14px;align-content:start}
+  .ccard{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px 20px;text-decoration:none;color:#dbe6f2}
+  a.ccard:hover{border-color:var(--accent)}
+  .ccard .cic{font-size:22px;flex:none}
+  .ccard .clab{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;color:#9db2c9;text-transform:uppercase}
+  .ccard .cval{display:block;font-weight:800;color:#fff;font-size:16.5px;margin-top:2px;word-break:break-all}
+  .ccard .cact{margin-left:auto;color:var(--accent);font-weight:800;font-size:14px;flex:none;background:none;border:0;cursor:pointer;font-family:inherit;padding:6px}
+  .contact .socials{margin-top:0}
+  .contact .socials a{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.16)}
+  .form-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .btn.wa{background:#1faa55;border-color:#1faa55;color:#fff}
+  .btn.mail{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff}
+  @media (max-width:560px){.form-btns{grid-template-columns:1fr}}
   form{display:grid;gap:12px;align-content:start}
   label{font-weight:700;font-size:13.5px;color:#fff}
   input,textarea{width:100%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;border-radius:14px;padding:13px 16px;font:500 15px "Archivo",sans-serif}
@@ -487,29 +495,39 @@
     <div class="sec-head reveal"><span class="num">06</span><h2>Let’s talk<br>numbers.</h2>
       <p>Accounting, finance, billing, or a topic you want explained in Bangla — write it here and take the message with you.</p></div>
     <div class="contact reveal">
-      <div>
-        <h2>Find me <em>everywhere.</em></h2>
-        <p>Tap any platform to open it. The channel is the fastest way to see how I think about finance.</p>
-        <div class="handles">
-          <div><b>WhatsApp</b><a href="https://wa.me/8801758951355" target="_blank" rel="noopener">+88 01758-951355 ↗</a></div>
-          <div><b>GitHub</b><a href="https://github.com/mdabuhasann25-jpg" target="_blank" rel="noopener">Open ↗</a></div>
-          <div><b>YouTube</b><a href="https://www.youtube.com/@hasantheabu" target="_blank" rel="noopener">Open ↗</a></div>
-          <div><b>Facebook</b><a href="https://www.facebook.com/hasantheabu" target="_blank" rel="noopener">Open ↗</a></div>
-          <div><b>Instagram</b><a href="https://www.instagram.com/hasantheabu" target="_blank" rel="noopener">Open ↗</a></div>
-          <div><b>TikTok</b><a href="https://www.tiktok.com/@hasantheabu" target="_blank" rel="noopener">Open ↗</a></div>
-          <div><b>Threads</b><a href="https://www.threads.net/@hasantheabu" target="_blank" rel="noopener">Open ↗</a></div>
-          <div><b>X</b><a href="https://x.com/hasantheabu" target="_blank" rel="noopener">Open ↗</a></div>
-          <div><b>Telegram</b><a href="https://t.me/hasantheabu" target="_blank" rel="noopener">Open ↗</a></div>
-          <div><b>Location</b><span>Rajshahi, Bangladesh</span></div>
+      <div class="ccards">
+        <a class="ccard" href="https://wa.me/8801758951355" target="_blank" rel="noopener">
+          <span class="cic" aria-hidden="true">💬</span>
+          <span><span class="clab">WhatsApp</span><span class="cval">Send a message</span></span>
+          <span class="cact">Chat ↗</span>
+        </a>
+        <div class="ccard">
+          <span class="cic" aria-hidden="true">✉️</span>
+          <span><span class="clab">Email</span><span class="cval" id="emailVal">mdabuhasann25@gmail.com</span></span>
+          <button class="cact" type="button" id="copyEmail">Copy</button>
+        </div>
+        <div class="socials">
+          <a href="https://www.facebook.com/hasantheabu" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><img src="https://cdn.simpleicons.org/facebook" alt=""></a>
+          <a href="https://www.instagram.com/hasantheabu" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><img src="https://cdn.simpleicons.org/instagram" alt=""></a>
+          <a href="https://github.com/mdabuhasann25-jpg" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><img src="https://cdn.simpleicons.org/github/808080" alt=""></a>
+          <a href="https://www.youtube.com/@hasantheabu" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><img src="https://cdn.simpleicons.org/youtube" alt=""></a>
+          <a href="https://www.tiktok.com/@hasantheabu" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><img src="https://cdn.simpleicons.org/tiktok/808080" alt=""></a>
+          <a href="https://x.com/hasantheabu" target="_blank" rel="noopener" aria-label="X" title="X"><img src="https://cdn.simpleicons.org/x/808080" alt=""></a>
+        </div>
+        <div class="ccard">
+          <span class="cic" aria-hidden="true">📍</span>
+          <span><span class="clab">Address</span><span class="cval">Rajshahi, Bangladesh</span></span>
         </div>
       </div>
       <form id="msgForm">
-        <div><label for="fName">Your name</label><input id="fName" type="text" placeholder="e.g. Rahim Uddin" autocomplete="name"></div>
-        <div><label for="fMsg">Message</label><textarea id="fMsg" placeholder="Hi Hasan, I’d like to talk about…"></textarea></div>
-        <button class="btn" type="submit">Send via WhatsApp ↗</button>
-        <button class="btn ghost" type="button" id="copyBtn">Copy message instead</button>
+        <div><label for="fName">Your name</label><input id="fName" type="text" placeholder="e.g. Md. Rahim Uddin" autocomplete="name"></div>
+        <div><label for="fMsg">Your message</label><textarea id="fMsg" placeholder="What do you need help with? Accounting, finance, billing, a tutorial topic…"></textarea></div>
+        <div class="form-btns">
+          <button class="btn wa" type="submit">Send on WhatsApp ↗</button>
+          <button class="btn mail" type="button" id="mailBtn">Send by email ↗</button>
+        </div>
         <p id="copied" role="status"></p>
-        <p class="form-note">Opens WhatsApp with your message ready to send — or copy it for any of my inboxes.</p>
+        <p class="form-note">The buttons open WhatsApp or your email app with the message ready — nothing is sent until you press send there.</p>
       </form>
     </div>
   </section>
@@ -688,13 +706,16 @@
     var text=buildMsg(); if(!text)return;
     window.open("https://wa.me/8801758951355?text="+encodeURIComponent(text),"_blank");
   });
-  document.getElementById("copyBtn").addEventListener("click",function(){
+  document.getElementById("mailBtn").addEventListener("click",function(){
     var text=buildMsg(); if(!text)return;
-    var out=document.getElementById("copied");
-    function done(){out.textContent="✓ Message copied — paste it into any of my inboxes.";}
+    window.location.href="mailto:mdabuhasann25@gmail.com?subject="+encodeURIComponent("Message from your portfolio")+"&body="+encodeURIComponent(text);
+  });
+  document.getElementById("copyEmail").addEventListener("click",function(){
+    var btn=this;
+    function done(){btn.textContent="Copied ✓";setTimeout(function(){btn.textContent="Copy";},2000);}
     if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done,function(){out.textContent=text;});
-    }else{out.textContent=text;}
+      navigator.clipboard.writeText("mdabuhasann25@gmail.com").then(done,function(){});
+    }
   });
 
   // EN / বাংলা toggle (headings, nav, hero, contact)
@@ -714,7 +735,7 @@
     [".selected .lbl","নির্বাচিত দক্ষতা"],
     [".selected .btn","এ নিয়ে জিজ্ঞেস করুন ↗"],
     ["label[for=fName]","আপনার নাম"],["label[for=fMsg]","বার্তা"],
-    ["#msgForm .btn[type=submit]","WhatsApp-এ পাঠান ↗"],
+    ["#msgForm .btn.wa","WhatsApp-এ পাঠান ↗"],
     ["#copyBtn","বার্তা কপি করুন"]
   ];
   var orig={};
