@@ -71,8 +71,9 @@
   .sub b{color:var(--ink)}
   .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
   .socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-  .socials a,.socials span{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:700;font-size:13.5px;text-decoration:none;min-height:36px}
-  .socials a:hover{border-color:var(--accent);color:var(--accent)}
+  .socials a{display:inline-grid;place-items:center;width:46px;height:46px;background:var(--card);border:1px solid var(--line);border-radius:50%;text-decoration:none;transition:transform .15s ease,border-color .15s ease}
+  .socials a img{width:22px;height:22px;display:block}
+  .socials a:hover{border-color:var(--accent);transform:translateY(-2px)}
 
   .panel{background:linear-gradient(160deg,var(--navy2),var(--navy));color:#eef3f8;border-radius:26px;padding:26px;box-shadow:var(--shadow);position:relative;transform:rotate(.6deg)}
   .panel .top{display:flex;align-items:center;gap:7px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;color:#9db2c9}
@@ -264,13 +265,13 @@
         <a class="btn ghost" href="https://www.youtube.com/@hasantheabu" target="_blank" rel="noopener">▶ Watch on YouTube</a>
       </div>
       <div class="socials">
-        <a href="https://www.youtube.com/@hasantheabu" target="_blank" rel="noopener">▶ YouTube</a>
-        <a href="https://wa.me/8801758951355" target="_blank" rel="noopener" style="color:var(--green);border-color:var(--green)">WhatsApp</a>
-        <span>Facebook · @hasantheabu</span>
-        <span>Instagram · @hasantheabu</span>
-        <span>TikTok · @hasantheabu</span>
-        <span>X · @hasantheabu</span>
-        <a href="https://github.com/mdabuhasann25-jpg" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.youtube.com/@hasantheabu" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><img src="https://cdn.simpleicons.org/youtube" alt=""></a>
+        <a href="https://wa.me/8801758951355" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><img src="https://cdn.simpleicons.org/whatsapp" alt=""></a>
+        <a href="https://www.facebook.com/hasantheabu" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><img src="https://cdn.simpleicons.org/facebook" alt=""></a>
+        <a href="https://www.instagram.com/hasantheabu" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><img src="https://cdn.simpleicons.org/instagram" alt=""></a>
+        <a href="https://www.tiktok.com/@hasantheabu" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><img src="https://cdn.simpleicons.org/tiktok/808080" alt=""></a>
+        <a href="https://x.com/hasantheabu" target="_blank" rel="noopener" aria-label="X" title="X"><img src="https://cdn.simpleicons.org/x/808080" alt=""></a>
+        <a href="https://github.com/mdabuhasann25-jpg" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><img src="https://cdn.simpleicons.org/github/808080" alt=""></a>
       </div>
     </div>
 
@@ -382,7 +383,7 @@
       <p>A live teaching channel, a 97-video Bangla library, and billing software shaped with the people who use it.</p></div>
     <div class="work-grid">
       <article class="browser reveal">
-        <div class="chrome"><span class="tdot" style="background:#ff5f57"></span><span class="tdot" style="background:#febc2e"></span><span class="tdot" style="background:#28c840"></span><span class="url">youtube.com/@hasantheabu</span></div>
+        <div class="chrome"><span class="tdot" style="background:#ff5f57"></span><span class="tdot" style="background:#febc2e"></span><span class="tdot" style="background:#28c840"></span><span class="url">youtube.com</span></div>
         <div class="thumb t1"><div><div class="bn">হিসাববিজ্ঞান সহজ ভাষায়</div><span class="en">HASAN THE ABU</span><small>“Understand the World and Shape the Future.”</small></div></div>
         <div class="body">
           <h3>Hasan The Abu — YouTube channel</h3>
@@ -393,7 +394,7 @@
       </article>
 
       <article class="browser reveal">
-        <div class="chrome"><span class="tdot" style="background:#ff5f57"></span><span class="tdot" style="background:#febc2e"></span><span class="tdot" style="background:#28c840"></span><span class="url">youtube.com/@hasantheabu · playlist</span></div>
+        <div class="chrome"><span class="tdot" style="background:#ff5f57"></span><span class="tdot" style="background:#febc2e"></span><span class="tdot" style="background:#28c840"></span><span class="url">youtube.com · playlist</span></div>
         <div class="thumb t2"><div><div class="bn">জার্নাল থেকে ব্যালেন্স শিট</div><span class="en">97-VIDEO LIBRARY</span><small>Accounting, Business, Finance &amp; Economics Basics</small></div></div>
         <div class="body">
           <h3>Bangla Tutorials playlist</h3>
@@ -404,7 +405,7 @@
       </article>
 
       <article class="browser reveal">
-        <div class="chrome"><span class="tdot" style="background:#ff5f57"></span><span class="tdot" style="background:#febc2e"></span><span class="tdot" style="background:#28c840"></span><span class="url">youtube.com/@hasantheabu · shorts</span></div>
+        <div class="chrome"><span class="tdot" style="background:#ff5f57"></span><span class="tdot" style="background:#febc2e"></span><span class="tdot" style="background:#28c840"></span><span class="url">youtube.com · shorts</span></div>
         <div class="thumb t3"><div><div class="bn">নগদ প্রবাহ বিবরণী কী?</div><span class="en">CASH FLOW STATEMENT</span><small>Top Shorts reach 800–1,000 views</small></div></div>
         <div class="body">
           <h3>Featured Shorts</h3>
@@ -487,16 +488,18 @@
       <p>Accounting, finance, billing, or a topic you want explained in Bangla — write it here and take the message with you.</p></div>
     <div class="contact reveal">
       <div>
-        <h2>Find me as <em>@hasantheabu</em> — everywhere.</h2>
-        <p>One handle across platforms, so there is no guessing which Hasan is the right one. The channel is the fastest way to see how I think about finance.</p>
+        <h2>Find me <em>everywhere.</em></h2>
+        <p>Tap any platform to open it. The channel is the fastest way to see how I think about finance.</p>
         <div class="handles">
           <div><b>WhatsApp</b><a href="https://wa.me/8801758951355" target="_blank" rel="noopener">+88 01758-951355 ↗</a></div>
-          <div><b>GitHub</b><a href="https://github.com/mdabuhasann25-jpg" target="_blank" rel="noopener">github.com/mdabuhasann25-jpg ↗</a></div>
-          <div><b>YouTube</b><a href="https://www.youtube.com/@hasantheabu" target="_blank" rel="noopener">youtube.com/@hasantheabu ↗</a></div>
-          <div><b>Facebook</b><span>@hasantheabu</span></div>
-          <div><b>Instagram</b><span>@hasantheabu</span></div>
-          <div><b>TikTok</b><span>@hasantheabu</span></div>
-          <div><b>Threads · X · Telegram · VK</b><span>@hasantheabu</span></div>
+          <div><b>GitHub</b><a href="https://github.com/mdabuhasann25-jpg" target="_blank" rel="noopener">Open ↗</a></div>
+          <div><b>YouTube</b><a href="https://www.youtube.com/@hasantheabu" target="_blank" rel="noopener">Open ↗</a></div>
+          <div><b>Facebook</b><a href="https://www.facebook.com/hasantheabu" target="_blank" rel="noopener">Open ↗</a></div>
+          <div><b>Instagram</b><a href="https://www.instagram.com/hasantheabu" target="_blank" rel="noopener">Open ↗</a></div>
+          <div><b>TikTok</b><a href="https://www.tiktok.com/@hasantheabu" target="_blank" rel="noopener">Open ↗</a></div>
+          <div><b>Threads</b><a href="https://www.threads.net/@hasantheabu" target="_blank" rel="noopener">Open ↗</a></div>
+          <div><b>X</b><a href="https://x.com/hasantheabu" target="_blank" rel="noopener">Open ↗</a></div>
+          <div><b>Telegram</b><a href="https://t.me/hasantheabu" target="_blank" rel="noopener">Open ↗</a></div>
           <div><b>Location</b><span>Rajshahi, Bangladesh</span></div>
         </div>
       </div>
@@ -506,7 +509,7 @@
         <button class="btn" type="submit">Send via WhatsApp ↗</button>
         <button class="btn ghost" type="button" id="copyBtn">Copy message instead</button>
         <p id="copied" role="status"></p>
-        <p class="form-note">Opens WhatsApp with your message ready to send — or copy it for any @hasantheabu inbox.</p>
+        <p class="form-note">Opens WhatsApp with your message ready to send — or copy it for any of my inboxes.</p>
       </form>
     </div>
   </section>
@@ -688,7 +691,7 @@
   document.getElementById("copyBtn").addEventListener("click",function(){
     var text=buildMsg(); if(!text)return;
     var out=document.getElementById("copied");
-    function done(){out.textContent="✓ Message copied — paste it into any @hasantheabu inbox.";}
+    function done(){out.textContent="✓ Message copied — paste it into any of my inboxes.";}
     if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done,function(){out.textContent=text;});
     }else{out.textContent=text;}
