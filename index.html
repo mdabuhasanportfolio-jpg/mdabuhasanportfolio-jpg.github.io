@@ -227,7 +227,7 @@
 
   body{text-rendering:optimizeLegibility}
 
-  .hero-right{display:flex;flex-direction:column}
+  .hero-right{display:flex;flex-direction:column;margin-top:-38px}
   .clock-row{display:flex;justify-content:flex-end;margin-bottom:42px}
   /* Live digital clock — hero right, above diagram */
   .digital-clock{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:7px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);box-shadow:0 10px 26px rgba(10,22,40,.14),inset 0 1px 0 rgba(255,255,255,.5);line-height:1.15}
@@ -243,6 +243,7 @@
     nav.main{display:none}
     #menuBtn{display:grid}
     .hero{grid-template-columns:1fr;padding-top:36px}
+    .hero-right{margin-top:0}
     .panel{transform:none}
     .fc2{left:12px}
     .stats{grid-template-columns:1fr 1fr}
@@ -331,7 +332,7 @@
       <div class="clock-row">
         <div class="digital-clock" role="timer" aria-label="Live digital clock">
           <span id="dcTime">--:--:--</span>
-          <span id="dcDate">--/--/----</span>
+          <span id="dcDate">--</span>
       </div>
       </div>
     <div class="panel" aria-label="Accounting at a glance">
@@ -803,7 +804,7 @@
     function tick(){var d=new Date();
       var t=document.getElementById("dcTime"),dt=document.getElementById("dcDate");
       if(t)t.textContent=pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds());
-      if(dt)dt.textContent=pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear();}
+      if(dt)dt.textContent=d.getDate()+" "+d.toLocaleString("en-GB",{month:"long"})+" "+d.getFullYear();}
     tick();setInterval(tick,250);
   })();
 </script>
