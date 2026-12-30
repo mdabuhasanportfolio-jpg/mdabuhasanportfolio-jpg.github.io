@@ -210,6 +210,14 @@
   .stat-row b{display:block;font-size:17px;color:var(--ink)}
   .stat-row span{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
   .link-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:4px}
+
+  .road-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+  .road{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+  .road:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(10,22,40,.14)}
+  .road .step{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--accent)}
+  .road h3{margin:8px 0 6px;font-size:16.5px}
+  .road p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+  .road .when{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:800;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--muted)}
   .exp{display:grid;gap:16px}
   .role{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;grid-template-columns:1fr 1.4fr;gap:26px}
   .role .when{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--accent);font-weight:600;letter-spacing:.06em}
@@ -625,8 +633,38 @@
     </div>
   </section>
 
+  <!-- 07 ROADMAP -->
+  <section id="roadmap">
+    <div class="sec-head reveal"><span class="num">07</span><h2>Global Accounting &amp;<br>Finance Roadmap.</h2>
+      <p>My 12-month master study plan — 758 curriculum subtopics, 5 practical projects and 67 professional skills, tracked step by step from foundations to strategic finance leadership.</p></div>
+    <div class="stat-row reveal" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:16px">
+      <div><b>12</b><span>Month plan</span></div>
+      <div><b>758</b><span>Curriculum subtopics</span></div>
+      <div><b>5</b><span>Practical projects</span></div>
+      <div><b>67</b><span>Professional skills</span></div>
+    </div>
+    <div class="road-grid">
+      <article class="road reveal"><span class="step">FOUNDATION</span><h3>Financial Accounting Foundation</h3><p>Accounting concepts, double entry, journal, ledger and trial balance.</p><span class="when">Month 1</span></article>
+      <article class="road reveal"><span class="step">STEP 1</span><h3>Financial Accounting Mastery</h3><p>Complete accounting cycle and statement preparation with confidence.</p><span class="when">Months 1–2</span></article>
+      <article class="road reveal"><span class="step">STEP 2</span><h3>Financial Reporting & IFRS</h3><p>IFRS-based reporting — how the world reads financial statements.</p><span class="when">Months 3–4</span></article>
+      <article class="road reveal"><span class="step">STEP 3</span><h3>Management Accounting & Costing</h3><p>Cost behaviour, budgeting and decisions inside the business.</p><span class="when">Months 4–5</span></article>
+      <article class="road reveal"><span class="step">STEP 4</span><h3>Taxation, VAT & Compliance</h3><p>Bangladesh tax and VAT rules applied correctly and on time.</p><span class="when">Months 5–6</span></article>
+      <article class="road reveal"><span class="step">STEP 5</span><h3>Audit, Internal Control & Governance</h3><p>Controls, audit thinking and trustworthy financial systems.</p><span class="when">Months 6–7</span></article>
+      <article class="road reveal"><span class="step">STEP 6</span><h3>Financial Analysis & Modelling</h3><p>Ratio analysis, forecasting and Excel financial models.</p><span class="when">Months 7–8</span></article>
+      <article class="road reveal"><span class="step">STEP 7</span><h3>Data Analytics for Finance</h3><p>Power BI dashboards and data-driven finance decisions.</p><span class="when">Months 8–9</span></article>
+      <article class="road reveal"><span class="step">STEP 8</span><h3>ERP & Finance Systems</h3><p>How ERP systems run accounting at company scale.</p><span class="when">Month 9</span></article>
+      <article class="road reveal"><span class="step">STEP 9</span><h3>FP&A and Corporate Finance</h3><p>Planning, analysis, valuation and corporate finance strategy.</p><span class="when">Months 10–11</span></article>
+      <article class="road reveal"><span class="step">STEP 10</span><h3>Leadership & Strategic Finance</h3><p>Leading finance teams toward CFO-level strategic thinking.</p><span class="when">Month 12</span></article>
+    </div>
+    <div class="selected reveal">
+      <div><span class="lbl">PLANNED PROJECTS</span><h3>Learning by building</h3>
+      <p>Corporate Financial Statement Analysis · CFO Dashboard (Power BI) · Annual Budget &amp; Cash Flow Forecasting · ISP Revenue Assurance &amp; Profitability · Strategic Finance business case. Career direction: Financial Analyst → Finance Manager → FP&amp;A → CFO.</p></div>
+      <a class="btn" href="#contact">Follow the journey ↗</a>
+    </div>
+  </section>
+
   <section id="contact">
-    <div class="sec-head reveal"><span class="num">07</span><h2>Let’s talk<br>numbers.</h2>
+    <div class="sec-head reveal"><span class="num">08</span><h2>Let’s talk<br>numbers.</h2>
       <p>Accounting, finance, billing, or a topic you want explained in Bangla — write it here and take the message with you.</p></div>
     <div class="contact reveal">
       <div class="ccards">
