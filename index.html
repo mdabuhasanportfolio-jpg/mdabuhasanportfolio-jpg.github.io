@@ -30,7 +30,8 @@
   html{scroll-behavior:smooth}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
   html,body{overflow-x:clip}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo","Hind Siliguri",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:linear-gradient(-45deg,#ff0080,#ff8c00,#40e0d0,#8a2be2,#ff0080,#00ff88);background-size:400% 400%;animation:gradientBG 14s ease infinite;background-attachment:fixed;color:var(--ink);font-family:"Archivo","Hind Siliguri",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  @keyframes gradientBG{0%{background-position:0% 50%}25%{background-position:100% 0%}50%{background-position:100% 50%}75%{background-position:0% 100%}100%{background-position:0% 50%}}
   a{color:inherit}
   .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
   #progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:60}
