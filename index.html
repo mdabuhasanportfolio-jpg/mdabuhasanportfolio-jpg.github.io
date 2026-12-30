@@ -16,21 +16,22 @@
   body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
 
   :root{
-    --bg:#edf1f4; --bg2:#e4ebef; --card:rgba(255,255,255,.55); --ink:#0a1628; --muted:#33465e;
-    --line:rgba(255,255,255,.6); --accent:#f0441e; --accent-ink:#ffffff; --navy:#0a1526; --navy2:#101f38;
-    --chip:rgba(255,255,255,.4); --green:#0d9d63; --shadow:0 18px 44px rgba(10,22,40,.10);
-    --header:rgba(255,255,255,.35);
+    --bg:#edf1f4; --bg2:#e4ebef; --card:rgba(255,255,255,.74); --ink:#0a1628; --muted:#46586e;
+    --line:rgba(10,22,40,.10); --accent:#f0441e; --accent-ink:#ffffff; --navy:#0a1526; --navy2:#101f38;
+    --chip:rgba(255,255,255,.55); --green:#0d9d63; --shadow:0 18px 44px rgba(10,22,40,.10);
+    --header:rgba(255,255,255,.6);
   }
   html[data-theme="dark"]{
-    --bg:#0a1220; --bg2:#0d1729; --card:rgba(10,20,38,.55); --ink:#eef3f8; --muted:#c3d2e4;
-    --line:rgba(255,255,255,.24); --accent:#ff5a36; --navy:#060d1a; --navy2:#0c1930;
-    --chip:rgba(255,255,255,.12); --shadow:0 18px 44px rgba(0,0,0,.45); --header:rgba(10,18,32,.38);
+    --bg:#0a1220; --bg2:#0d1729; --card:rgba(13,25,45,.7); --ink:#eef3f8; --muted:#a7b7c9;
+    --line:rgba(255,255,255,.16); --accent:#ff5a36; --navy:#060d1a; --navy2:#0c1930;
+    --chip:rgba(255,255,255,.08); --shadow:0 18px 44px rgba(0,0,0,.45); --header:rgba(10,18,32,.55);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
   html,body{overflow-x:clip}
-  body{margin:0;background:linear-gradient(-45deg,#ff0080,#ff8c00,#40e0d0,#8a2be2,#ff0080,#00ff88);background-size:400% 400%;animation:gradientBG 14s ease infinite;background-attachment:fixed;color:var(--ink);font-family:"Archivo","Hind Siliguri",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:linear-gradient(-45deg,#f4c6da,#f7dcbc,#c2eae4,#dcd0f5,#f4c6da,#c8f0da);background-size:400% 400%;animation:gradientBG 20s ease infinite;background-attachment:fixed;color:var(--ink);font-family:"Archivo","Hind Siliguri",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  html[data-theme="dark"] body{background:linear-gradient(-45deg,#33102a,#38220f,#0c2f2c,#21103f,#33102a,#0c2f1e);background-size:400% 400%;animation:gradientBG 20s ease infinite;background-attachment:fixed}
   @keyframes gradientBG{0%{background-position:0% 50%}25%{background-position:100% 0%}50%{background-position:100% 50%}75%{background-position:0% 100%}100%{background-position:0% 50%}}
   a{color:inherit}
   .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
@@ -204,45 +205,19 @@
   /* Glass cards — transparent, professional international style */
   .stat,.card,.skill-card,.browser,.role,.edu,.badge,.socials a,.float-chip,.btn.ghost,.icon-btn,.lang,.pill,.tags span,.browser .url{
     backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
-    box-shadow:0 18px 44px rgba(10,22,40,.16),inset 0 1px 0 rgba(255,255,255,.45);
+    box-shadow:0 14px 36px rgba(10,22,40,.10),inset 0 1px 0 rgba(255,255,255,.5);
   }
   .panel,.dark-card,.selected,.contact{
-    background:linear-gradient(160deg,rgba(16,31,56,.72),rgba(10,21,38,.62));
+    background:linear-gradient(160deg,rgba(16,31,56,.86),rgba(10,21,38,.8));
     backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
     border:1px solid rgba(255,255,255,.22);
     box-shadow:0 24px 60px rgba(10,22,40,.28),inset 0 1px 0 rgba(255,255,255,.25);
   }
-  .marquee{background:rgba(10,21,38,.68);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-top:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(255,255,255,.22)}
+  .marquee{background:rgba(10,21,38,.85);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-top:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(255,255,255,.22)}
   .ccard,input,textarea{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
   header{backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
 
-  /* Moving-color text on all cards — high-resolution 4K style */
   body{text-rendering:optimizeLegibility}
-  img{image-rendering:auto}
-  h1,h2,.stat .big,.card h3,.skill-card h3,.browser h3,.role h3,.edu h3,.dark-card h3,.selected h3,.contact h2,.edu .grade i,.role .when,.edu .yr,.browser .go,.num{
-    background:linear-gradient(-45deg,#ff0080,#ff8c00,#00b8a9,#8a2be2,#ff0080,#00c853);
-    background-size:400% 400%;animation:gradientBG 14s ease infinite;
-    -webkit-background-clip:text;background-clip:text;
-    -webkit-text-fill-color:transparent;color:transparent;
-  }
-  .stat p,.card p,.skill-card .hint,.browser p,.role li,.role .org,.edu p,.tags span,.pill:not(.sel),.selected p,.dark-card p,.contact p,.ccard .cval,.mini b,.mini span,.float-chip,.badge{
-    background:linear-gradient(-45deg,#d1006f,#e06a00,#00857c,#6a1fd0,#d1006f,#00914a);
-    background-size:400% 400%;animation:gradientBG 14s ease infinite;
-    -webkit-background-clip:text;background-clip:text;
-    -webkit-text-fill-color:transparent;color:transparent;
-  }
-  html[data-theme="dark"] .stat p,html[data-theme="dark"] .card p,html[data-theme="dark"] .skill-card .hint,html[data-theme="dark"] .browser p,html[data-theme="dark"] .role li,html[data-theme="dark"] .role .org,html[data-theme="dark"] .edu p,html[data-theme="dark"] .tags span,html[data-theme="dark"] .pill:not(.sel){
-    background:linear-gradient(-45deg,#ff5cb8,#ffb35c,#4fe3d4,#b78bff,#ff5cb8,#5cff9d);
-    background-size:400% 400%;animation:gradientBG 14s ease infinite;
-    -webkit-background-clip:text;background-clip:text;
-    -webkit-text-fill-color:transparent;color:transparent;
-  }
-  .dark-card p,.selected p,.contact p,.ccard .cval,.mini b,.mini span{
-    background:linear-gradient(-45deg,#ff8fc7,#ffc27d,#7df0e2,#c9a6ff,#ff8fc7,#8dffb8);
-    background-size:400% 400%;animation:gradientBG 14s ease infinite;
-    -webkit-background-clip:text;background-clip:text;
-    -webkit-text-fill-color:transparent;color:transparent;
-  }
   .reveal{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none}}
