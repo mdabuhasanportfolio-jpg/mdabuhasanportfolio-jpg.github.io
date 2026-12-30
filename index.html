@@ -227,7 +227,9 @@
 
   body{text-rendering:optimizeLegibility}
 
-  /* Live digital clock — top right */
+  .hero-right{display:flex;flex-direction:column}
+  .clock-row{display:flex;justify-content:flex-end;margin-bottom:42px}
+  /* Live digital clock — hero right, above diagram */
   .digital-clock{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:7px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);box-shadow:0 10px 26px rgba(10,22,40,.14),inset 0 1px 0 rgba(255,255,255,.5);line-height:1.15}
   #dcTime{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:16px;letter-spacing:.06em;color:var(--ink)}
   #dcDate{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.14em;color:var(--muted)}
@@ -283,10 +285,6 @@
       <div class="lang" role="group" aria-label="Language"><button id="langEn" class="on">EN</button><button id="langBn">বাংলা</button></div>
       <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">◐</button>
       <a class="btn small" href="#contact">Contact me</a>
-      <div class="digital-clock" role="timer" aria-label="Live digital clock">
-        <span id="dcTime">--:--:--</span>
-        <span id="dcDate">--/--/----</span>
-      </div>
       <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
     </div>
     <nav id="mobileNav" aria-label="Sections">
@@ -329,6 +327,13 @@
       <p class="sub"><b>At Shunno IT, Rajshahi</b> I set up bKash PayBill and Merchant accounts with API/IPN integration, support MikroTik, OLT and ISP software, and work with the development team on ISP billing and accounting software. Behind that sits a BBA and an MBA in Accounting — and <b>Hasan The Abu</b>, my channel of short Bangla explainers on accounting, finance, business and economics.</p>
     </div>
 
+    <div class="hero-right">
+      <div class="clock-row">
+        <div class="digital-clock" role="timer" aria-label="Live digital clock">
+          <span id="dcTime">--:--:--</span>
+          <span id="dcDate">--/--/----</span>
+      </div>
+      </div>
     <div class="panel" aria-label="Accounting at a glance">
       <div class="float-chip fc1"><span class="tick">●</span> 13,035 views and counting</div>
       <div class="top"><span class="tdot" style="background:#ff5f57"></span><span class="tdot" style="background:#febc2e"></span><span class="tdot" style="background:#28c840"></span>&nbsp; JOURNAL → LEDGER → STATEMENTS, ONE VIEW</div>
@@ -364,6 +369,7 @@
         <div><b>bKash PayBill</b><span>Merchant setup · API / IPN</span></div>
         <div><b>98 videos</b><span>Bangla finance tutorials</span></div>
       </div>
+    </div>
     </div>
   </div>
 
