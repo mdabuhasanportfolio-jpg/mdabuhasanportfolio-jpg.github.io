@@ -55,10 +55,7 @@
   header{position:sticky;top:0;z-index:50;background:var(--header);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
   .bar{display:flex;align-items:center;gap:14px;padding:12px 0}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:36px;flex:none}
-  .dot{width:11px;height:11px;border-radius:50%;background:var(--green);flex:none;position:relative;animation:dotBlink 1.6s ease-in-out infinite}
-  .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(13,157,99,.65);animation:dotWave 1.6s ease-out infinite}
-  @keyframes dotBlink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(13,157,99,.45)}50%{opacity:.55;box-shadow:0 0 0 6px rgba(13,157,99,0)}}
-  @keyframes dotWave{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.55);opacity:0}}
+  .dot{width:11px;height:11px;border-radius:50%;background:#0d9d63;box-shadow:0 0 0 4px rgba(13,157,99,.18);flex:none}
   .brand b{display:block;font-size:15px;letter-spacing:.02em;line-height:1.15;white-space:nowrap}
   .brand span{display:block;font-size:9.5px;letter-spacing:.18em;color:var(--muted);font-weight:600;white-space:nowrap}
   nav.main{display:flex;gap:16px;margin-left:auto;flex:none}
