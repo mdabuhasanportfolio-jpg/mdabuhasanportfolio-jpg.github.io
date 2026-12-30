@@ -95,7 +95,7 @@
   .stat .big i{font-style:normal;color:var(--accent)}
   .stat p{margin:10px 0 0;color:var(--muted);font-size:14px;font-weight:600}
 
-  .marquee{background:var(--navy);color:#eef3f8;transform:rotate(-.6deg) scale(1.02);margin:44px 0 6px;overflow:hidden;padding:13px 0}
+  .marquee{background:var(--navy);color:#eef3f8;margin:0;overflow:hidden;padding:13px 0}
   .marquee .track{display:flex;gap:34px;white-space:nowrap;font-weight:800;letter-spacing:.12em;font-size:13.5px;width:max-content;animation:scroll 30s linear infinite}
   .marquee .track span::after{content:"◆";color:var(--accent);margin-left:34px;font-size:10px;vertical-align:2px}
   @keyframes scroll{to{transform:translateX(-50%)}}
@@ -269,6 +269,7 @@
     </nav>
   </div>
 </header>
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
 
 <main class="wrap" id="top">
 
@@ -347,7 +348,6 @@
   </div>
 </main>
 
-<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
 
 <main class="wrap">
 
