@@ -53,20 +53,22 @@
   #progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:60}
 
   header{position:sticky;top:0;z-index:50;background:var(--header);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-  .bar{display:flex;align-items:center;gap:18px;padding:12px 0}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;min-height:36px}
+  .bar{display:flex;align-items:center;gap:14px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:36px;flex:none}
   .dot{width:11px;height:11px;border-radius:50%;background:var(--green);flex:none;position:relative;animation:dotBlink 1.6s ease-in-out infinite}
   .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(13,157,99,.65);animation:dotWave 1.6s ease-out infinite}
   @keyframes dotBlink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(13,157,99,.45)}50%{opacity:.55;box-shadow:0 0 0 6px rgba(13,157,99,0)}}
   @keyframes dotWave{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.55);opacity:0}}
-  .brand b{display:block;font-size:15px;letter-spacing:.02em;line-height:1.1}
-  .brand span{display:block;font-size:10px;letter-spacing:.22em;color:var(--muted);font-weight:600}
-  nav.main{display:flex;gap:20px}
-  nav.main a{text-decoration:none;font-weight:600;font-size:14.5px;color:var(--muted);padding:8px 2px}
+  .brand b{display:block;font-size:15px;letter-spacing:.02em;line-height:1.15;white-space:nowrap}
+  .brand span{display:block;font-size:9.5px;letter-spacing:.18em;color:var(--muted);font-weight:600;white-space:nowrap}
+  nav.main{display:flex;gap:16px;margin-left:auto;flex:none}
+  nav.main a{text-decoration:none;font-weight:600;font-size:14px;color:var(--muted);padding:8px 2px;white-space:nowrap}
   nav.main a:hover,nav.main a.active{color:var(--accent)}
-  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
-  .lang button{border:0;background:transparent;color:var(--muted);font:700 13px "Archivo","Hind Siliguri",sans-serif;padding:0 14px;cursor:pointer;min-height:40px}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card);flex:none}
+  .lang button{border:0;background:transparent;color:var(--muted);font:700 13px "Archivo","Hind Siliguri",sans-serif;padding:0 13px;cursor:pointer;min-height:40px;white-space:nowrap;flex:none}
   .lang button.on{background:var(--navy);color:#fff}
+  header .btn{white-space:nowrap;flex:none}
+  .icon-btn{flex:none}
   .icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px;display:grid;place-items:center}
   .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:12px 22px;font:700 15px "Archivo",sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 10px 24px rgba(240,68,30,.30)}
   .btn:hover{filter:brightness(1.06)}
@@ -826,7 +828,7 @@
   // EN / বাংলা toggle (headings, nav, hero, contact)
   var BN=[
     ["nav.main a:nth-child(1)","সম্পর্কে"],["nav.main a:nth-child(2)","দক্ষতা"],["nav.main a:nth-child(3)","কাজ"],
-    ["nav.main a:nth-child(4)","অভিজ্ঞতা"],["nav.main a:nth-child(5)","শিক্ষা"],["nav.main a:nth-child(6)","যোগাযোগ"],
+    ["nav.main a:nth-child(4)","অভিজ্ঞতা"],["nav.main a:nth-child(5)","শিক্ষা"],["nav.main a:nth-child(6)","সেবা"],["nav.main a:nth-child(7)","যোগাযোগ"],
     ["header .btn","যোগাযোগ করুন"],
     [".badge",'<span class="dot"></span> হিসাববিজ্ঞান ও অর্থায়ন · রাজশাহী, বাংলাদেশ'],
     [".lede","হিসাববিজ্ঞান ও অর্থায়নের পেশাদার — রিপোর্টিং, নিয়ন্ত্রণ ও বিলিংয়ের সংখ্যাগুলো রাখি <em>নির্ভুল, স্পষ্ট ও বিশ্বস্ত।</em> আর ইউটিউবে সহজ বাংলায় অর্থায়ন বোঝাই।"],
@@ -836,7 +838,7 @@
     ["#work h2","কাজ, যা সত্যিই<br>খুলে দেখা যায়।"],
     ["#experience h2","অভিজ্ঞতা, তারিখসহ<br>ও সুনির্দিষ্ট।"],
     ["#education h2","শিক্ষা ও<br>সনদপত্র।"],
-    ["#contact .sec-head h2","চলুন সংখ্যা<br>নিয়ে কথা বলি।"],
+    ["#services h2","কীভাবে সাহায্য<br>করতে পারি।"],["#contact .sec-head h2","চলুন সংখ্যা<br>নিয়ে কথা বলি।"],
     [".selected .lbl","নির্বাচিত দক্ষতা"],
     [".selected .btn","এ নিয়ে জিজ্ঞেস করুন ↗"],
     ["label[for=fName]","আপনার নাম"],["label[for=fMsg]","বার্তা"],
