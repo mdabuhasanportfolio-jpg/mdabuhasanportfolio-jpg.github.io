@@ -136,7 +136,8 @@
   .browser{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
   .browser .chrome{display:flex;align-items:center;gap:7px;padding:13px 18px;border-bottom:1px solid var(--line)}
   .browser .url{margin-left:10px;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .thumb{aspect-ratio:16/8.2;display:grid;place-items:center;text-align:center;padding:24px;color:#fff}
+  .thumb{aspect-ratio:16/9;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
   .thumb .bn{font-family:"Hind Siliguri",sans-serif;font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.3}
   .thumb .en{display:inline-block;background:var(--accent);border-radius:8px;padding:4px 14px;font-weight:800;letter-spacing:.04em;margin-top:12px;font-size:15px}
   .thumb small{display:block;margin-top:14px;color:#c6d4e4;font-weight:600}
@@ -392,7 +393,7 @@
     <div class="work-grid">
       <article class="browser reveal">
         <div class="chrome"><span class="tdot" style="background:#ff5f57"></span><span class="tdot" style="background:#febc2e"></span><span class="tdot" style="background:#28c840"></span><span class="url">youtube.com</span></div>
-        <div class="thumb t1"><div><div class="bn">হিসাববিজ্ঞান সহজ ভাষায়</div><span class="en">HASAN THE ABU</span><small>“Understand the World and Shape the Future.”</small></div></div>
+        <div class="thumb"><img src="cover-channel.jpg" alt="Hasan The Abu — হিসাববিজ্ঞান সহজ ভাষায়" loading="lazy"></div>
         <div class="body">
           <h3>Hasan The Abu — YouTube channel</h3>
           <p>Short Bangla/English explainers on accounting, finance, business and economics for students, professionals and business-minded learners. 98 videos, 13,035 views since September 2025 — researched, scripted and voiced by me.</p>
@@ -403,7 +404,7 @@
 
       <article class="browser reveal">
         <div class="chrome"><span class="tdot" style="background:#ff5f57"></span><span class="tdot" style="background:#febc2e"></span><span class="tdot" style="background:#28c840"></span><span class="url">youtube.com · playlist</span></div>
-        <div class="thumb t2"><div><div class="bn">জার্নাল থেকে ব্যালেন্স শিট</div><span class="en">97-VIDEO LIBRARY</span><small>Accounting, Business, Finance &amp; Economics Basics</small></div></div>
+        <div class="thumb"><img src="cover-playlist.jpg" alt="Bangla Tutorials playlist — 97-video library" loading="lazy"></div>
         <div class="body">
           <h3>Bangla Tutorials playlist</h3>
           <p>A glossary-style library of 97 lessons: journal, ledger, trial balance and vouchers; statements and profit; ratios like ROE, ROA and EPS; cost accounting; SWOT, PESTLE and Porter’s Five Forces; GDP, inflation, supply and demand.</p>
@@ -414,7 +415,7 @@
 
       <article class="browser reveal">
         <div class="chrome"><span class="tdot" style="background:#ff5f57"></span><span class="tdot" style="background:#febc2e"></span><span class="tdot" style="background:#28c840"></span><span class="url">youtube.com · shorts</span></div>
-        <div class="thumb t3"><div><div class="bn">নগদ প্রবাহ বিবরণী কী?</div><span class="en">CASH FLOW STATEMENT</span><small>Top Shorts reach 800–1,000 views</small></div></div>
+        <div class="thumb"><img src="cover-shorts.jpg" alt="Featured Shorts — Cash Flow Statement" loading="lazy"></div>
         <div class="body">
           <h3>Featured Shorts</h3>
           <p>The most-watched lessons are the core statement terms: Financial Statement Analysis, Net Income, Revenue, Cash Flow Statement, Working Capital, ROE, Income Statement and Balance Sheet — each explained in about a minute.</p>
@@ -425,7 +426,7 @@
 
       <article class="browser reveal">
         <div class="chrome"><span class="tdot" style="background:#ff5f57"></span><span class="tdot" style="background:#febc2e"></span><span class="tdot" style="background:#28c840"></span><span class="url">shunno it · rajshahi</span></div>
-        <div class="thumb t4"><div><div class="bn">বিলিং, পেমেন্ট, হিসাব</div><span class="en">ISP BILLING &amp; bKash</span><small>PayBill · Merchant · API / IPN</small></div></div>
+        <div class="thumb"><img src="cover-billing.jpg" alt="ISP billing and bKash integration" loading="lazy"></div>
         <div class="body">
           <h3>ISP billing &amp; bKash integration</h3>
           <p>At Shunno IT I set up bKash PayBill and Merchant accounts with API/IPN integration and collaborate with the development team to enhance ISP billing and accounting software — bringing an accountant’s eye to how payments are recorded.</p>
