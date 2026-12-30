@@ -75,12 +75,12 @@
   .socials a img{width:22px;height:22px;display:block}
   .socials a:hover{border-color:var(--accent);transform:translateY(-2px)}
 
-  .panel{background:linear-gradient(160deg,var(--navy2),var(--navy));color:#eef3f8;border-radius:26px;padding:26px;box-shadow:var(--shadow);position:relative;transform:rotate(.6deg)}
+  .panel{background:linear-gradient(160deg,var(--navy2),var(--navy));color:#eef3f8;border-radius:26px;padding:26px;box-shadow:var(--shadow);position:relative;transform:rotate(.6deg);margin:20px 0 24px}
   .panel .top{display:flex;align-items:center;gap:7px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;color:#9db2c9}
   .tdot{width:10px;height:10px;border-radius:50%}
   .float-chip{position:absolute;background:var(--card);color:var(--ink);border-radius:12px;padding:9px 14px;font-weight:800;font-size:13px;box-shadow:var(--shadow);display:flex;gap:8px;align-items:center}
   .fc1{top:-16px;right:22px;transform:rotate(1.5deg)}
-  .fc2{bottom:158px;left:-18px;transform:rotate(-1.5deg)}
+  .fc2{bottom:-18px;left:22px;transform:rotate(-1.5deg);z-index:2}
   .float-chip .tick{color:var(--green)}
   .diagram{margin:18px 0 6px}
   .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
@@ -209,7 +209,7 @@
     #menuBtn{display:grid}
     .hero{grid-template-columns:1fr;padding-top:36px}
     .panel{transform:none}
-    .fc2{left:10px}
+    .fc2{left:12px}
     .stats{grid-template-columns:1fr 1fr}
     .sec-head{grid-template-columns:auto 1fr}
     .sec-head p{grid-column:1/-1;justify-self:start}
