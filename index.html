@@ -124,10 +124,11 @@
   @keyframes scroll{to{transform:translateX(-50%)}}
 
   section{padding:64px 0 8px;scroll-margin-top:84px}
-  .sec-head{display:grid;grid-template-columns:auto 1fr 1fr;gap:22px;align-items:end;margin-bottom:34px}
+  .sec-head{display:grid;grid-template-columns:auto 1fr;column-gap:18px;row-gap:8px;align-items:center;margin-bottom:34px}
   .num{border:1.5px solid var(--accent);color:var(--accent);border-radius:999px;padding:4px 13px;font-weight:800;font-size:13px;margin-bottom:10px}
   h2{font-size:clamp(32px,4.6vw,50px);line-height:1.08;letter-spacing:-.025em;margin:0;font-weight:900}
-  .sec-head p{color:var(--muted);margin:0;font-size:16px;max-width:44ch;justify-self:end}
+  .sec-head h2{white-space:nowrap;font-size:clamp(22px,3.8vw,44px)}
+  .sec-head p{grid-column:2;color:var(--muted);margin:0;font-size:14.5px;line-height:1.55;max-width:72ch}
 
   .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .dark-card{background:linear-gradient(165deg,var(--navy2),var(--navy));color:#dbe6f2;border-radius:24px;padding:34px;grid-row:span 2}
@@ -211,7 +212,7 @@
   .stat-row span{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
   .link-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:4px}
 
-  .sec-head h2.oneline{white-space:nowrap;font-size:clamp(24px,3.6vw,46px)}
+  
   .road-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
   .road{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
   .road:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(10,22,40,.14)}
@@ -309,8 +310,8 @@
     .panel{transform:none}
     .fc2{left:12px}
     .stats{grid-template-columns:1fr 1fr}
-    .sec-head{grid-template-columns:auto 1fr}
-    .sec-head p{grid-column:1/-1;justify-self:start}
+    .sec-head h2{font-size:clamp(17px,4.9vw,30px)}
+    .sec-head p{font-size:13.5px}
     .about-grid,.skills-grid,.work-grid,.edu-grid,.contact{grid-template-columns:1fr}
     .dark-card{grid-row:auto}
     .role{grid-template-columns:1fr;gap:14px}
@@ -446,7 +447,7 @@
 
   <!-- 01 ABOUT -->
   <section id="about">
-    <div class="sec-head reveal"><span class="num">01</span><h2>From the ledger<br>to the lesson.</h2>
+    <div class="sec-head reveal"><span class="num">01</span><h2>From the ledger to the lesson.</h2>
       <p>Accounting studied at degree level, practised inside billing software and client accounts — then taught back to Bangla learners, one term at a time.</p></div>
     <div class="about-grid">
       <div class="dark-card reveal">
@@ -482,7 +483,7 @@
 
   <!-- 02 SKILLS -->
   <section id="skills">
-    <div class="sec-head reveal"><span class="num">02</span><h2>Skills, grouped the way<br>work happens.</h2>
+    <div class="sec-head reveal"><span class="num">02</span><h2>Skills, grouped the way work happens.</h2>
       <p>Tap any skill to see what it means in practice — not just a keyword on a CV.</p></div>
     <div class="skills-grid" id="skillsGrid"></div>
     <div class="selected reveal">
@@ -497,7 +498,7 @@
 
   <!-- 03 WORK -->
   <section id="work">
-    <div class="sec-head reveal"><span class="num">03</span><h2>Work you can<br>actually open.</h2>
+    <div class="sec-head reveal"><span class="num">03</span><h2>Work you can actually open.</h2>
       <p>Two main platforms: a live teaching channel in simple Bangla, and software services at Shunno IT — both open to visit.</p></div>
     <div class="work-grid">
       <article class="browser reveal">
@@ -561,7 +562,7 @@
 
   <!-- 04 EXPERIENCE -->
   <section id="experience">
-    <div class="sec-head reveal"><span class="num">04</span><h2>Experience, dated<br>and concrete.</h2>
+    <div class="sec-head reveal"><span class="num">04</span><h2>Experience, dated and concrete.</h2>
       <p>From factory floors to corporate services to billing software — each role added a layer operations knowledge sits on.</p></div>
     <div class="exp">
       <article class="role reveal">
@@ -601,7 +602,7 @@
 
   <!-- 05 EDUCATION -->
   <section id="education">
-    <div class="sec-head reveal"><span class="num">05</span><h2>Education &amp;<br>certificates.</h2>
+    <div class="sec-head reveal"><span class="num">05</span><h2>Education &amp; certificates.</h2>
       <p>Accounting at both degree levels, backed by office computing, English and technical training.</p></div>
     <div class="edu-grid">
       <div class="edu reveal"><div class="yr">2026</div><h3>MBA in Accounting</h3><p>Rajshahi College, Rajshahi</p><div class="grade"><i>Second Class</i></div></div>
@@ -616,7 +617,7 @@
   <!-- 06 CONTACT -->
   <!-- 06 SERVICES -->
   <section id="services">
-    <div class="sec-head reveal"><span class="num">06</span><h2>How I can<br>help you.</h2>
+    <div class="sec-head reveal"><span class="num">06</span><h2>How I can help you.</h2>
       <p>Three ways to work with me — accounting clarity, billing setup, and finance explained in simple Bangla.</p></div>
     <div class="work-grid">
       <article class="browser reveal"><div class="body">
@@ -677,8 +678,7 @@
   </section>
 
   <section id="contact">
-    <div class="sec-head reveal"><span class="num">08</span><h2>Let’s talk<br>numbers.</h2>
-      <p>Accounting, finance, billing, or a topic you want explained in Bangla — write it here and take the message with you.</p></div>
+    <div class="sec-head reveal"><span class="num">08</span><h2>Let’s talk numbers.</h2></div>
     <div class="contact reveal">
       <div class="ccards">
         <a class="ccard" href="https://wa.me/8801758951355" target="_blank" rel="noopener">
