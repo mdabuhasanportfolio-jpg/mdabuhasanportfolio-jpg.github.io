@@ -40,7 +40,10 @@
   header{position:sticky;top:0;z-index:50;background:var(--header);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
   .bar{display:flex;align-items:center;gap:18px;padding:12px 0}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;min-height:36px}
-  .dot{width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(13,157,99,.18);flex:none}
+  .dot{width:11px;height:11px;border-radius:50%;background:var(--green);flex:none;position:relative;animation:dotBlink 1.6s ease-in-out infinite}
+  .dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(13,157,99,.65);animation:dotWave 1.6s ease-out infinite}
+  @keyframes dotBlink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(13,157,99,.45)}50%{opacity:.55;box-shadow:0 0 0 6px rgba(13,157,99,0)}}
+  @keyframes dotWave{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.55);opacity:0}}
   .brand b{display:block;font-size:15px;letter-spacing:.02em;line-height:1.1}
   .brand span{display:block;font-size:10px;letter-spacing:.22em;color:var(--muted);font-weight:600}
   nav.main{display:flex;gap:20px}
@@ -61,8 +64,11 @@
 
   .hero{padding:56px 0 30px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
   .idrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-  .monogram{width:120px;height:120px;border-radius:50%;background:var(--card);border:3px solid var(--accent);position:relative;overflow:hidden;flex:none}
-  .monogram img{width:100%;height:100%;object-fit:cover;display:block}
+  .monogram{width:120px;height:120px;border-radius:50%;position:relative;flex:none;z-index:0}
+  .monogram::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,#f0441e,#f5b301,#0d9d63,#2563eb,#8a2be2,#f0441e);animation:ringSpin 6s linear infinite;z-index:-1}
+  .monogram::after{content:"";position:absolute;inset:-2px;border-radius:50%;background:var(--bg);z-index:-1;opacity:.0}
+  @keyframes ringSpin{to{transform:rotate(360deg)}}
+  .monogram img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%;border:3px solid rgba(255,255,255,.85)}
   .profile-row{display:flex;align-items:flex-start;gap:24px}
   .profile-text{min-width:0;padding-top:20px}
   .badge{margin-top:14px;display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-weight:700;font-size:13.5px}
@@ -220,6 +226,18 @@
   header{backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
 
   body{text-rendering:optimizeLegibility}
+
+  /* Live analog wall clock — top right */
+  .wall-clock{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);box-shadow:0 10px 26px rgba(10,22,40,.14),inset 0 1px 0 rgba(255,255,255,.5)}
+  .wc-face{fill:rgba(255,255,255,.35);stroke:var(--line);stroke-width:1.5}
+  html[data-theme="dark"] .wc-face{fill:rgba(255,255,255,.06)}
+  .wc-ticks line{stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+  .wc-hand{stroke-linecap:round;transform-origin:50px 50px}
+  .wc-hour{stroke:var(--ink);stroke-width:5}
+  .wc-min{stroke:var(--ink);stroke-width:3.4}
+  .wc-sec{stroke:var(--accent);stroke-width:1.8}
+  .wc-pin{fill:var(--accent)}
+  @media (max-width:520px){.wall-clock{width:44px;height:44px}.wall-clock svg{width:38px;height:38px}}
   .reveal{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none}}
@@ -271,6 +289,16 @@
       <div class="lang" role="group" aria-label="Language"><button id="langEn" class="on">EN</button><button id="langBn">বাংলা</button></div>
       <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">◐</button>
       <a class="btn small" href="#contact">Contact me</a>
+      <div class="wall-clock" role="img" aria-label="Live analog clock">
+        <svg viewBox="0 0 100 100" width="46" height="46" aria-hidden="true">
+          <circle cx="50" cy="50" r="47" class="wc-face"/>
+          <g class="wc-ticks"></g>
+          <line id="wcH" x1="50" y1="50" x2="50" y2="28" class="wc-hand wc-hour"/>
+          <line id="wcM" x1="50" y1="50" x2="50" y2="18" class="wc-hand wc-min"/>
+          <line id="wcS" x1="50" y1="58" x2="50" y2="14" class="wc-hand wc-sec"/>
+          <circle cx="50" cy="50" r="4" class="wc-pin"/>
+        </svg>
+      </div>
       <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
     </div>
     <nav id="mobileNav" aria-label="Sections">
@@ -774,6 +802,23 @@
   document.getElementById("langEn").addEventListener("click",function(){setLang(false);});
   document.getElementById("langBn").addEventListener("click",function(){setLang(true);});
 })();
+
+  // Live analog wall clock
+  (function(){
+    var ticks=document.querySelector(".wc-ticks");
+    if(ticks){for(var i=0;i<12;i++){var a=i*Math.PI/6,r1=i%3===0?36:40;
+      var l=document.createElementNS("http://www.w3.org/2000/svg","line");
+      l.setAttribute("x1",50+r1*Math.sin(a));l.setAttribute("y1",50-r1*Math.cos(a));
+      l.setAttribute("x2",50+44*Math.sin(a));l.setAttribute("y2",50-44*Math.cos(a));
+      ticks.appendChild(l);}}
+    function tick(){var d=new Date(),s=d.getSeconds()+d.getMilliseconds()/1000,
+      m=d.getMinutes()+s/60,h=(d.getHours()%12)+m/60;
+      var H=document.getElementById("wcH"),M=document.getElementById("wcM"),S=document.getElementById("wcS");
+      if(H)H.style.transform="rotate("+(h*30)+"deg)";
+      if(M)M.style.transform="rotate("+(m*6)+"deg)";
+      if(S)S.style.transform="rotate("+(s*6)+"deg)";}
+    tick();setInterval(tick,250);
+  })();
 </script>
 </body>
 </html>
