@@ -228,17 +228,11 @@
 
   body{text-rendering:optimizeLegibility}
 
-  /* Live analog wall clock — top right */
-  .wall-clock{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);box-shadow:0 10px 26px rgba(10,22,40,.14),inset 0 1px 0 rgba(255,255,255,.5)}
-  .wc-face{fill:rgba(255,255,255,.35);stroke:var(--line);stroke-width:1.5}
-  html[data-theme="dark"] .wc-face{fill:rgba(255,255,255,.06)}
-  .wc-ticks line{stroke:var(--muted);stroke-width:2;stroke-linecap:round}
-  .wc-hand{stroke-linecap:round;transform-origin:50px 50px}
-  .wc-hour{stroke:var(--ink);stroke-width:5}
-  .wc-min{stroke:var(--ink);stroke-width:3.4}
-  .wc-sec{stroke:var(--accent);stroke-width:1.8}
-  .wc-pin{fill:var(--accent)}
-  @media (max-width:520px){.wall-clock{width:44px;height:44px}.wall-clock svg{width:38px;height:38px}}
+  /* Live digital clock — top right */
+  .digital-clock{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:7px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);box-shadow:0 10px 26px rgba(10,22,40,.14),inset 0 1px 0 rgba(255,255,255,.5);line-height:1.15}
+  #dcTime{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:16px;letter-spacing:.06em;color:var(--ink)}
+  #dcDate{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.14em;color:var(--muted)}
+  @media (max-width:520px){.digital-clock{padding:6px 10px}#dcTime{font-size:13.5px}#dcDate{font-size:9.5px}}
   .reveal{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none}}
@@ -290,15 +284,9 @@
       <div class="lang" role="group" aria-label="Language"><button id="langEn" class="on">EN</button><button id="langBn">বাংলা</button></div>
       <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">◐</button>
       <a class="btn small" href="#contact">Contact me</a>
-      <div class="wall-clock" role="img" aria-label="Live analog clock">
-        <svg viewBox="0 0 100 100" width="46" height="46" aria-hidden="true">
-          <circle cx="50" cy="50" r="47" class="wc-face"/>
-          <g class="wc-ticks"></g>
-          <line id="wcH" x1="50" y1="50" x2="50" y2="28" class="wc-hand wc-hour"/>
-          <line id="wcM" x1="50" y1="50" x2="50" y2="18" class="wc-hand wc-min"/>
-          <line id="wcS" x1="50" y1="58" x2="50" y2="14" class="wc-hand wc-sec"/>
-          <circle cx="50" cy="50" r="4" class="wc-pin"/>
-        </svg>
+      <div class="digital-clock" role="timer" aria-label="Live digital clock">
+        <span id="dcTime">--:--:--</span>
+        <span id="dcDate">--/--/----</span>
       </div>
       <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
     </div>
@@ -804,20 +792,13 @@
   document.getElementById("langBn").addEventListener("click",function(){setLang(true);});
 })();
 
-  // Live analog wall clock
+  // Live digital clock with date
   (function(){
-    var ticks=document.querySelector(".wc-ticks");
-    if(ticks){for(var i=0;i<12;i++){var a=i*Math.PI/6,r1=i%3===0?36:40;
-      var l=document.createElementNS("http://www.w3.org/2000/svg","line");
-      l.setAttribute("x1",50+r1*Math.sin(a));l.setAttribute("y1",50-r1*Math.cos(a));
-      l.setAttribute("x2",50+44*Math.sin(a));l.setAttribute("y2",50-44*Math.cos(a));
-      ticks.appendChild(l);}}
-    function tick(){var d=new Date(),s=d.getSeconds()+d.getMilliseconds()/1000,
-      m=d.getMinutes()+s/60,h=(d.getHours()%12)+m/60;
-      var H=document.getElementById("wcH"),M=document.getElementById("wcM"),S=document.getElementById("wcS");
-      if(H)H.style.transform="rotate("+(h*30)+"deg)";
-      if(M)M.style.transform="rotate("+(m*6)+"deg)";
-      if(S)S.style.transform="rotate("+(s*6)+"deg)";}
+    function pad(n){return (n<10?"0":"")+n;}
+    function tick(){var d=new Date();
+      var t=document.getElementById("dcTime"),dt=document.getElementById("dcDate");
+      if(t)t.textContent=pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds());
+      if(dt)dt.textContent=pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear();}
     tick();setInterval(tick,250);
   })();
 </script>
