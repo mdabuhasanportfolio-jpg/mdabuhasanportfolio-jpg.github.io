@@ -65,9 +65,10 @@
   .hero{padding:56px 0 30px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
   .idrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   .monogram{width:120px;height:120px;border-radius:50%;position:relative;flex:none;z-index:0}
-  .monogram::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,#f0441e,#f5b301,#0d9d63,#2563eb,#8a2be2,#f0441e);animation:ringSpin 6s linear infinite;z-index:-1}
-  .monogram::after{content:"";position:absolute;inset:-2px;border-radius:50%;background:var(--bg);z-index:-1;opacity:.0}
-  @keyframes ringSpin{to{transform:rotate(360deg)}}
+  .monogram::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px solid #ffffff;animation:whiteBlink 1.8s ease-in-out infinite;z-index:-1}
+  .monogram::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(255,255,255,.85);animation:whiteWave 1.8s ease-out infinite;z-index:-1}
+  @keyframes whiteBlink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,255,255,.55),0 0 22px rgba(255,255,255,.45)}50%{opacity:.55;box-shadow:0 0 0 8px rgba(255,255,255,0),0 0 6px rgba(255,255,255,.15)}}
+  @keyframes whiteWave{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.22);opacity:0}}
   .monogram img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%;border:3px solid rgba(255,255,255,.85)}
   .profile-row{display:flex;align-items:flex-start;gap:24px}
   .profile-text{min-width:0;padding-top:20px}
