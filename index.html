@@ -695,7 +695,7 @@
           <a href="https://x.com/hasantheabu" target="_blank" rel="noopener" aria-label="X" title="X"><img src="https://cdn.simpleicons.org/x/808080" alt=""></a>
         </div>
         <div class="ccard" style="flex-direction:column;align-items:stretch;gap:12px">
-          <span><span class="clab">Send Money</span><button type="button" id="showNum" style="background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:800;cursor:pointer;text-align:left">Tap to show number</button></span>
+          <span style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><span><span class="clab">Send Money</span><button type="button" id="showNum" style="background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:800;cursor:pointer;text-align:left">Tap to show number</button></span><button type="button" id="qrBtn2" aria-label="Bangla QR" title="Bangla QR — scan to pay" style="border:0;border-radius:12px;padding:5px 8px;background:#fff;cursor:pointer;flex:none"><img src="logo-bangla-qr.png" alt="Bangla QR logo" style="height:46px;display:block"></button></span>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <button type="button" class="paybtn" data-pay="bkash" aria-label="bkash" style="flex:1;min-width:100px;border:0;border-radius:14px;padding:8px;background:#fff;cursor:pointer"><img src="logo-bkash.png" alt="bkash logo" style="height:38px;max-width:100%;object-fit:contain;display:block;margin:auto"></button>
             <button type="button" class="paybtn" data-pay="nagad" aria-label="nagad" style="flex:1;min-width:100px;border:0;border-radius:14px;padding:8px;background:#fff;cursor:pointer"><img src="logo-nagad.png" alt="nagad logo" style="height:38px;max-width:100%;object-fit:contain;display:block;margin:auto"></button>
@@ -999,6 +999,7 @@
  document.getElementById("payBack").addEventListener("click",openHome);
  var qv=document.getElementById("qrView");
  document.getElementById("qrBtn").addEventListener("click",function(){home.hidden=true;detail.hidden=true;qv.hidden=false;});
+ var q2=document.getElementById("qrBtn2");if(q2){q2.addEventListener("click",function(){m.style.display="flex";home.hidden=true;detail.hidden=true;qv.hidden=false;});}
  document.getElementById("qrBack").addEventListener("click",function(){qv.hidden=true;openHome();});
  function close(){m.style.display="none";}
  document.getElementById("payClose").addEventListener("click",close);
