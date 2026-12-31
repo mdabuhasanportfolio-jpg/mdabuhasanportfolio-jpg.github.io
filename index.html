@@ -698,9 +698,14 @@
           <a href="https://www.tiktok.com/@hasantheabu" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><img src="https://cdn.simpleicons.org/tiktok/808080" alt=""></a>
           <a href="https://x.com/hasantheabu" target="_blank" rel="noopener" aria-label="X" title="X"><img src="https://cdn.simpleicons.org/x/808080" alt=""></a>
         </div>
-        <div class="ccard">
-          <span class="cic" aria-hidden="true">📍</span>
-          <span><span class="clab">Address</span><span class="cval">Rajshahi, Bangladesh</span></span>
+        <div class="ccard" style="flex-direction:column;align-items:stretch;gap:12px">
+          <span><span class="clab">Send Money</span><span class="cval">01758-951355</span></span>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="paybtn" data-pay="bkash" style="flex:1;min-width:100px;border:0;border-radius:14px;padding:12px 10px;background:#e2136e;color:#fff;font-weight:900;font-size:17px;cursor:pointer">bKash</button>
+            <button type="button" class="paybtn" data-pay="nagad" style="flex:1;min-width:100px;border:0;border-radius:14px;padding:12px 10px;background:#f6921e;color:#fff;font-weight:900;font-size:17px;cursor:pointer">Nagad</button>
+            <button type="button" class="paybtn" data-pay="rocket" style="flex:1;min-width:100px;border:0;border-radius:14px;padding:12px 10px;background:#8c3494;color:#fff;font-weight:900;font-size:17px;cursor:pointer">Rocket</button>
+          </div>
+          <span style="font-size:12.5px;opacity:.75">Tap a logo to see the send-money process.</span>
         </div>
       </div>
       <form id="msgForm">
@@ -943,5 +948,43 @@
 </script>
 <button id="toTop" aria-label="Back to top">↑</button>
 <script>addEventListener("scroll",function(){document.getElementById("toTop").classList.toggle("show",scrollY>600)},{passive:true});document.getElementById("toTop").onclick=function(){scrollTo({top:0,behavior:"smooth"})};if("serviceWorker" in navigator){}</script>
+
+<div id="payModal" hidden style="position:fixed;inset:0;background:rgba(4,10,20,.72);backdrop-filter:blur(6px);z-index:99;display:flex;align-items:center;justify-content:center;padding:18px">
+  <div style="background:#0e1e36;color:#eef3f8;border:1px solid rgba(255,255,255,.18);border-radius:22px;max-width:430px;width:100%;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.5)">
+    <div id="payLogo" style="display:inline-block;border-radius:12px;padding:8px 18px;font-weight:900;font-size:20px;color:#fff"></div>
+    <h3 id="payTitle" style="margin:16px 0 6px;font-size:22px"></h3>
+    <p style="margin:0 0 14px;opacity:.85;font-size:14.5px">Send money to this personal number:</p>
+    <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px">
+      <b style="font-size:20px;letter-spacing:.04em;flex:1">01758-951355</b>
+      <button type="button" id="payCopy" style="border:0;border-radius:10px;padding:9px 14px;background:#0d9d63;color:#fff;font-weight:800;cursor:pointer">Copy</button>
+    </div>
+    <ol id="paySteps" style="margin:16px 0 0;padding-left:20px;line-height:1.75;font-size:14.5px;opacity:.92"></ol>
+    <button type="button" id="payClose" style="margin-top:20px;width:100%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#eef3f8;border-radius:12px;padding:12px;font-weight:800;cursor:pointer">Close</button>
+  </div>
+</div>
+<script>
+(function(){
+ var data={
+  bkash:{name:"bKash",color:"#e2136e",steps:["Open the bKash app (or dial *247#).","Tap <b>Send Money</b>.","Enter number <b>01758951355</b>.","Enter the amount and your PIN.","Confirm — done. Please keep the TrxID."]},
+  nagad:{name:"Nagad",color:"#f6921e",steps:["Open the Nagad app (or dial *167#).","Tap <b>Send Money</b>.","Enter number <b>01758951355</b>.","Enter the amount and your PIN.","Confirm — done. Please keep the transaction ID."]},
+  rocket:{name:"Rocket",color:"#8c3494",steps:["Open the Rocket app (or dial *322#).","Tap <b>Send Money</b>.","Enter number <b>01758951355</b>.","Enter the amount and your PIN.","Confirm — done. Please keep the transaction ID."]}
+ };
+ var m=document.getElementById("payModal");
+ document.querySelectorAll(".paybtn").forEach(function(b){b.addEventListener("click",function(){
+   var d=data[b.dataset.pay];
+   var logo=document.getElementById("payLogo");logo.textContent=d.name;logo.style.background=d.color;
+   document.getElementById("payTitle").textContent="Send money via "+d.name;
+   document.getElementById("paySteps").innerHTML=d.steps.map(function(x){return "<li>"+x+"</li>"}).join("");
+   m.hidden=false;
+ });});
+ function close(){m.hidden=true}
+ document.getElementById("payClose").addEventListener("click",close);
+ m.addEventListener("click",function(e){if(e.target===m)close()});
+ document.getElementById("payCopy").addEventListener("click",function(){
+   var btn=this;
+   if(navigator.clipboard){navigator.clipboard.writeText("01758951355").then(function(){btn.textContent="Copied ✓";setTimeout(function(){btn.textContent="Copy"},1600)});}
+ });
+})();
+</script>
 </body>
 </html>
