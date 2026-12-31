@@ -113,7 +113,7 @@
   .mini b{display:block;font-size:15px}
   .mini span{color:#9db2c9;font-size:12.5px;line-height:1.4;display:block;margin-top:3px}
 
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:34px 0 8px}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:34px 0 8px}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
   .stat .big{font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacing:-.02em;line-height:1.05}
   .stat .big i{font-style:normal;color:var(--accent)}
@@ -331,7 +331,7 @@
     .wrap{padding:0 16px}
     .brand span{display:none}
     header .btn{display:none}
-    .stats{grid-template-columns:1fr 1fr;gap:10px}
+    .stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.stat{min-width:0;overflow-wrap:break-word}.stat .big{font-size:clamp(24px,7vw,34px)}
     .stat{padding:17px}
     .mini{grid-template-columns:1fr}
     .fc1{right:8px}
