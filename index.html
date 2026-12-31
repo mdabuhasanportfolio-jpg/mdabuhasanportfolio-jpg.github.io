@@ -945,7 +945,7 @@
 <button id="toTop" aria-label="Back to top">↑</button>
 <script>addEventListener("scroll",function(){document.getElementById("toTop").classList.toggle("show",scrollY>600)},{passive:true});document.getElementById("toTop").onclick=function(){scrollTo({top:0,behavior:"smooth"})};if("serviceWorker" in navigator){}</script>
 
-<div id="payModal" hidden style="position:fixed;inset:0;background:rgba(4,10,20,.72);backdrop-filter:blur(6px);z-index:99;display:flex;align-items:center;justify-content:center;padding:18px">
+<div id="payModal" style="display:none;position:fixed;inset:0;background:rgba(4,10,20,.72);backdrop-filter:blur(6px);z-index:99;display:flex;align-items:center;justify-content:center;padding:18px">
   <div style="background:#0e1e36;color:#eef3f8;border:1px solid rgba(255,255,255,.18);border-radius:22px;max-width:430px;width:100%;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.5)">
     <div id="payLogo" style="display:inline-block;border-radius:12px;padding:8px 18px;font-weight:900;font-size:20px;color:#fff"></div>
     <h3 id="payTitle" style="margin:16px 0 6px;font-size:22px"></h3>
@@ -971,9 +971,9 @@
    var logo=document.getElementById("payLogo");logo.textContent=d.name;logo.style.background=d.color;
    document.getElementById("payTitle").textContent="Send money via "+d.name;
    document.getElementById("paySteps").innerHTML=d.steps.map(function(x){return "<li>"+x+"</li>"}).join("");
-   m.hidden=false;
+   m.style.display="flex";
  });});
- function close(){m.hidden=true}
+ function close(){m.style.display="none"}
  document.getElementById("payClose").addEventListener("click",close);
  m.addEventListener("click",function(e){if(e.target===m)close()});
  document.getElementById("payCopy").addEventListener("click",function(){
