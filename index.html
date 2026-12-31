@@ -950,7 +950,7 @@
 <div id="payModal" style="display:flex;position:fixed;inset:0;background:rgba(4,10,20,.72);backdrop-filter:blur(6px);z-index:9999;align-items:center;justify-content:center;padding:18px">
   <div style="background:#0e1e36;color:#eef3f8;border:1px solid rgba(255,255,255,.18);border-radius:22px;max-width:450px;width:100%;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.5);max-height:92vh;overflow:auto">
     <div id="payHome">
-      <h3 style="margin:0 0 4px;font-size:24px">Send Money</h3>
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px"><h3 style="margin:0 0 4px;font-size:24px">Send Money</h3><button type="button" id="qrBtn" aria-label="Bangla QR" title="Bangla QR — scan to pay" style="border:0;border-radius:12px;padding:7px 10px;background:#fff;cursor:pointer;font-weight:900;font-size:12px;color:#d81b60;line-height:1.1">BANGLA<br>QR ▦</button></div>
       <p style="margin:0 0 14px;opacity:.85;font-size:14.5px">Send money to this personal number:</p>
       <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px">
         <b style="font-size:21px;letter-spacing:.04em;flex:1">01758-951355</b>
@@ -962,6 +962,12 @@
         <button type="button" class="paybtn" data-pay="rocket" aria-label="Rocket" style="flex:1;border:0;border-radius:14px;padding:10px 6px;background:#fff;cursor:pointer"><img src="logo-rocket.png" alt="Rocket logo" style="height:42px;max-width:100%;object-fit:contain;display:block;margin:auto"></button>
       </div>
       <p style="margin:12px 0 0;font-size:12.5px;opacity:.75;text-align:center">Tap a logo to see the send-money process.</p>
+    </div>
+    <div id="qrView" hidden style="text-align:center">
+      <h3 style="margin:0 0 6px;font-size:22px">Bangla QR</h3>
+      <p style="margin:0 0 14px;opacity:.85;font-size:14.5px">Scan with bKash or any bank app to send money.</p>
+      <img src="bangla-qr.jpg" alt="Bangla QR code for 01758951355" style="width:100%;max-width:330px;border-radius:18px;display:block;margin:auto">
+      <button type="button" id="qrBack" style="margin-top:16px;width:100%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#eef3f8;border-radius:12px;padding:11px;font-weight:800;cursor:pointer">← All options</button>
     </div>
     <div id="payDetail" hidden>
       <img id="payLogoImg" alt="" style="height:52px;max-width:70%;object-fit:contain;background:#fff;border-radius:12px;padding:6px 14px">
@@ -981,7 +987,7 @@
   rocket:{name:"Rocket",logo:"logo-rocket.png",steps:["Open the Rocket app (or dial *322#).","Tap <b>Send Money</b>.","Enter number <b>01758951355</b>.","Enter the amount and your PIN.","Confirm — done. Please keep the transaction ID."]}
  };
  var m=document.getElementById("payModal"),home=document.getElementById("payHome"),detail=document.getElementById("payDetail");
- function openHome(){home.hidden=false;detail.hidden=true;m.style.display="flex";}
+ function openHome(){home.hidden=false;detail.hidden=true;var q=document.getElementById("qrView");if(q)q.hidden=true;m.style.display="flex";}
  document.querySelectorAll(".paybtn").forEach(function(b){b.addEventListener("click",function(){
    var d=data[b.dataset.pay];
    document.getElementById("payLogoImg").src=d.logo;
@@ -991,6 +997,9 @@
    home.hidden=true;detail.hidden=false;m.style.display="flex";
  });});
  document.getElementById("payBack").addEventListener("click",openHome);
+ var qv=document.getElementById("qrView");
+ document.getElementById("qrBtn").addEventListener("click",function(){home.hidden=true;detail.hidden=true;qv.hidden=false;});
+ document.getElementById("qrBack").addEventListener("click",function(){qv.hidden=true;openHome();});
  function close(){m.style.display="none";}
  document.getElementById("payClose").addEventListener("click",close);
  m.addEventListener("click",function(e){if(e.target===m)close();});
