@@ -695,7 +695,7 @@
           <a href="https://x.com/hasantheabu" target="_blank" rel="noopener" aria-label="X" title="X"><img src="https://cdn.simpleicons.org/x/808080" alt=""></a>
         </div>
         <div class="ccard" style="flex-direction:column;align-items:stretch;gap:12px">
-          <span><span class="clab">Send Money</span><span class="cval">01758-951355</span></span>
+          <span><span class="clab">Send Money</span><button type="button" id="showNum" style="background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:800;cursor:pointer;text-align:left">Tap to show number</button></span>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <button type="button" class="paybtn" data-pay="bkash" aria-label="bkash" style="flex:1;min-width:100px;border:0;border-radius:14px;padding:8px;background:#fff;cursor:pointer"><img src="logo-bkash.png" alt="bkash logo" style="height:38px;max-width:100%;object-fit:contain;display:block;margin:auto"></button>
             <button type="button" class="paybtn" data-pay="nagad" aria-label="nagad" style="flex:1;min-width:100px;border:0;border-radius:14px;padding:8px;background:#fff;cursor:pointer"><img src="logo-nagad.png" alt="nagad logo" style="height:38px;max-width:100%;object-fit:contain;display:block;margin:auto"></button>
@@ -995,6 +995,7 @@
  document.getElementById("payClose").addEventListener("click",close);
  m.addEventListener("click",function(e){if(e.target===m)close();});
  document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
+ var sn=document.getElementById("showNum");if(sn){sn.addEventListener("click",function(){sn.textContent=sn.textContent.indexOf("01758")>-1?"Tap to show number":"01758-951355";});}
  document.getElementById("payCopy").addEventListener("click",function(){
    var btn=this;
    if(navigator.clipboard){navigator.clipboard.writeText("01758951355").then(function(){btn.textContent="Copied ✓";setTimeout(function(){btn.textContent="Copy"},1600);});}
